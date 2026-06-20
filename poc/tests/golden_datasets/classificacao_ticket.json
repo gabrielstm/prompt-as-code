@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ticket_001",
+    "input": {
+      "texto_ticket": "O sistema de pagamentos caiu e nenhum cliente consegue finalizar compras. Estamos perdendo vendas a cada minuto.",
+      "contexto_cliente": "Empresa de e-commerce com 50k transações/dia"
+    },
+    "expected": {
+      "categoria": "incidente",
+      "prioridade": "critica",
+      "departamento": "engenharia",
+      "regras_semanticas": [
+        "Deve classificar como incidente pois é uma falha em produção",
+        "Deve ser prioridade crítica devido ao impacto financeiro imediato"
+      ]
+    }
+  },
+  {
+    "id": "ticket_002",
+    "input": {
+      "texto_ticket": "Gostaria de saber como exportar relatórios em PDF. Não encontrei essa opção no menu.",
+      "contexto_cliente": "Usuário individual, plano gratuito"
+    },
+    "expected": {
+      "categoria": "duvida",
+      "prioridade": "baixa",
+      "departamento": "suporte",
+      "regras_semanticas": [
+        "É uma dúvida de uso, não um bug ou incidente",
+        "Prioridade deve ser baixa ou média — não há impacto operacional crítico",
+        "Deve ser direcionado ao suporte pois é uma questão de uso do produto"
+      ]
+    }
+  },
+  {
+    "id": "ticket_003",
+    "input": {
+      "texto_ticket": "Seria muito útil ter integração com o Slack para receber notificações de novos pedidos em tempo real.",
+      "contexto_cliente": "Empresa mid-market, plano enterprise"
+    },
+    "expected": {
+      "categoria": "feature_request",
+      "prioridade": "media",
+      "departamento": "produto",
+      "regras_semanticas": [
+        "É um pedido de funcionalidade nova, não um problema existente",
+        "Deve ser direcionado ao time de produto"
+      ]
+    }
+  }
+]

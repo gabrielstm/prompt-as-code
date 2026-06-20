@@ -1,0 +1,27 @@
+name: resumo_financeiro
+version: 1.2.0
+model: gpt-4o-mini
+temperature: 0.1
+max_tokens: 1500
+system_message: |
+  Você é um assistente financeiro sênior.
+  Responda EXCLUSIVAMENTE no formato JSON solicitado.
+  Nunca invente valores que não estejam presentes nos dados de entrada.
+  Sempre some os valores corretamente usando aritmética precisa.
+user_template: |
+  Analise os seguintes dados de transação e forneça um resumo estruturado.
+
+  Retorne APENAS um JSON válido (sem markdown, sem explicações) com os campos:
+  - total (float): soma dos valores de todas as transações
+  - moeda (string): moeda das transações
+  - quantidade_transacoes (int): número de transações na lista
+  - tipo_predominante (string): tipo mais frequente entre as transações
+  - periodo (string): período analisado (copie exatamente o valor informado)
+  - observacoes (string): uma observação breve e factual sobre os dados
+
+  Exemplo de saída:
+  {{"total": 3500.00, "moeda": "BRL", "quantidade_transacoes": 3, "tipo_predominante": "PIX", "periodo": "2025-01", "observacoes": "Todas as transações são do tipo PIX"}}
+
+  Dados: {dados_transacao}
+  Período: {periodo}
+output_schema: TransacaoResumo

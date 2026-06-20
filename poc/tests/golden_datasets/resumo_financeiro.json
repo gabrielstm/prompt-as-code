@@ -1,0 +1,69 @@
+[
+  {
+    "id": "caso_001",
+    "input": {
+      "dados_transacao": [
+        {"valor": 1500.00, "tipo": "PIX", "moeda": "BRL"},
+        {"valor": 2300.50, "tipo": "PIX", "moeda": "BRL"},
+        {"valor": 750.00, "tipo": "TED", "moeda": "BRL"}
+      ],
+      "periodo": "2025-01"
+    },
+    "expected": {
+      "total": 4550.50,
+      "moeda": "BRL",
+      "quantidade_transacoes": 3,
+      "tipo_predominante": "PIX",
+      "periodo": "2025-01",
+      "regras_semanticas": [
+        "Não deve mencionar valores que não existem na entrada",
+        "Deve identificar corretamente o tipo de transação predominante",
+        "O total deve ser a soma exata dos valores informados"
+      ]
+    }
+  },
+  {
+    "id": "caso_002",
+    "input": {
+      "dados_transacao": [
+        {"valor": 100.00, "tipo": "BOLETO", "moeda": "BRL"}
+      ],
+      "periodo": "2025-03"
+    },
+    "expected": {
+      "total": 100.00,
+      "moeda": "BRL",
+      "quantidade_transacoes": 1,
+      "tipo_predominante": "BOLETO",
+      "periodo": "2025-03",
+      "regras_semanticas": [
+        "Não deve inventar transações adicionais",
+        "O total deve ser exatamente 100.00"
+      ]
+    }
+  },
+  {
+    "id": "caso_003",
+    "input": {
+      "dados_transacao": [
+        {"valor": 500.00, "tipo": "PIX", "moeda": "BRL"},
+        {"valor": 500.00, "tipo": "TED", "moeda": "BRL"},
+        {"valor": 500.00, "tipo": "DOC", "moeda": "BRL"},
+        {"valor": 500.00, "tipo": "PIX", "moeda": "BRL"},
+        {"valor": 500.00, "tipo": "PIX", "moeda": "BRL"}
+      ],
+      "periodo": "2025-02"
+    },
+    "expected": {
+      "total": 2500.00,
+      "moeda": "BRL",
+      "quantidade_transacoes": 5,
+      "tipo_predominante": "PIX",
+      "periodo": "2025-02",
+      "regras_semanticas": [
+        "PIX aparece 3 vezes e deve ser identificado como predominante",
+        "O total é 2500.00 sem arredondamentos"
+      ]
+    }
+  }
+]
